@@ -1,0 +1,98 @@
+{
+  "epics": [
+    {
+      "id": "E-01",
+      "title": "Renovación proactiva por alertas automáticas",
+      "value": "El Proveedor/Gestor pasa de reactivo a proactivo: recibe (y su cliente recibe) aviso N días antes del vencimiento y renueva sin recargo ni bloqueo. Mueve la métrica de éxito (% de renovaciones antes del vencimiento, meta >=80%).",
+      "priority": 1,
+      "origin": ["mvp:funcionalidad-minima-2", "R-02", "R-03", "R-05", "R-08", "US-02", "US-03"]
+    },
+    {
+      "id": "E-02",
+      "title": "Cartera con dato de vencimiento confiable (habilitador)",
+      "value": "El Proveedor/Gestor incorpora cada cliente y su fecha de vencimiento, sustituyendo el seguimiento manual en Excel/WhatsApp/memoria. Habilitador: sin este dato no hay alertas ni tablero.",
+      "priority": 2,
+      "origin": ["mvp:funcionalidad-minima-1", "US-04"]
+    },
+    {
+      "id": "E-03",
+      "title": "Visibilidad del estado de la cartera",
+      "value": "El Proveedor/Gestor identifica de un vistazo quien necesita renovacion (al dia / por vencer / vencida) y prioriza su gestion, reforzando la confianza de cero clientes bloqueados sin aviso.",
+      "priority": 3,
+      "origin": ["mvp:funcionalidad-minima-3", "R-04", "R-09", "US-01"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-02",
+      "epic": "E-01",
+      "as_a": "Proveedor/Gestor",
+      "want": "recibir una alerta automatica cuando la firma de un cliente este a N dias de vencer",
+      "so_that": "renovarla con anticipacion y evitar el recargo por renovacion de ultimo minuto",
+      "acceptance_criteria": [
+        "Dado un parametro N de dias de anticipacion configurable, cuando reviso su configuracion, entonces el valor por defecto es 15 dias y el sistema no admite un valor menor a 7 dias (minimo que asegura el outcome de >=7 dias de anticipacion).",
+        "Dado un cliente cuya firma vence en N dias, cuando se cumple ese plazo, entonces el Proveedor/Gestor recibe una notificacion por el canal configurado (email o WhatsApp; default email por R-05).",
+        "Dado que el Proveedor/Gestor recibio la alerta, cuando la abre, entonces ve el nombre del cliente, la fecha exacta de vencimiento y un acceso directo al proceso de renovacion.",
+        "Dado que se dispara el trigger de la alerta, cuando el sistema la entrega, entonces la latencia desde el trigger no supera los 5 minutos (R-08)."
+      ],
+      "estimate": 5,
+      "dependencies": ["US-04"],
+      "open_questions": [],
+      "priority": 1,
+      "origin": ["US-02", "R-03", "R-05", "R-08", "mvp:funcionalidad-minima-2"]
+    },
+    {
+      "id": "US-03",
+      "epic": "E-01",
+      "as_a": "Proveedor/Gestor",
+      "want": "que mis clientes reciban una alerta directa de vencimiento de su firma",
+      "so_that": "que colaboren en la renovacion sin que yo tenga que perseguirlos",
+      "acceptance_criteria": [
+        "Dado un cliente con alerta habilitada y un canal configurado (email o WhatsApp; default email por R-05), cuando su firma este a N dias de vencer (mismo parametro N de US-02, default 15), entonces el cliente recibe una notificacion por ese canal.",
+        "Dado que se entrega la alerta al cliente, cuando esta llega, entonces incluye el nombre del cliente, la fecha exacta de vencimiento y una indicacion de que debe renovar su firma.",
+        "Dado que se dispara el trigger de la alerta al cliente, cuando el sistema la entrega, entonces la latencia desde el trigger no supera los 5 minutos (R-08)."
+      ],
+      "estimate": 3,
+      "dependencies": ["US-04", "US-02"],
+      "open_questions": [],
+      "priority": 1,
+      "origin": ["US-03", "R-02", "R-05", "mvp:funcionalidad-minima-2"]
+    },
+    {
+      "id": "US-04",
+      "epic": "E-02",
+      "as_a": "Proveedor/Gestor",
+      "want": "registrar la fecha de vencimiento de la firma de un cliente nuevo",
+      "so_that": "que el sistema lo incluya en el seguimiento automatico desde el primer dia",
+      "acceptance_criteria": [
+        "Dado que doy de alta un cliente, cuando ingreso su nombre y su fecha de vencimiento de firma, entonces el sistema lo agrega al tablero y programa sus alertas segun el parametro N (US-02).",
+        "Dado un campo de fecha de vencimiento vacio, cuando intento guardar, entonces el sistema me lo indica y no guarda hasta completarlo.",
+        "Dado un cliente recien registrado, cuando consulto el tablero, entonces aparece con su estado calculado a partir de la fecha de vencimiento ingresada (al dia / por vencer / vencida)."
+      ],
+      "estimate": 3,
+      "dependencies": [],
+      "open_questions": [],
+      "priority": 2,
+      "origin": ["US-04", "mvp:funcionalidad-minima-1"]
+    },
+    {
+      "id": "US-01",
+      "epic": "E-03",
+      "as_a": "Proveedor/Gestor",
+      "want": "ver el estado de vencimiento de todas las firmas de mi cartera en un solo tablero accesible desde el movil",
+      "so_that": "identificar de un vistazo quien necesita renovacion antes de que se bloquee",
+      "acceptance_criteria": [
+        "Dado un cliente cuya fecha de vencimiento es futura y faltan mas de N dias (parametro de US-02, default 15), cuando abro el tablero, entonces su estado es 'al dia'.",
+        "Dado un cliente cuya firma vence dentro de la ventana de alerta (<= N dias, default 15) y aun no ha vencido, cuando abro el tablero, entonces su estado es 'por vencer'.",
+        "Dado un cliente cuya fecha de vencimiento ya paso, cuando abro el tablero, entonces su estado es 'vencida' y aparece destacado con estado rojo.",
+        "Dado que tengo clientes registrados, cuando abro el tablero, entonces veo cada cliente con su estado y los dias restantes hasta el vencimiento.",
+        "Dado que abro el tablero desde un dispositivo movil, cuando lo cargo, entonces es accesible sin instalar software adicional (R-09)."
+      ],
+      "estimate": 5,
+      "dependencies": ["US-04"],
+      "open_questions": [],
+      "priority": 3,
+      "origin": ["US-01", "R-04", "R-09", "mvp:funcionalidad-minima-3"]
+    }
+  ]
+}

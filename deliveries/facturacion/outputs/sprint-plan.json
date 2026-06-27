@@ -1,0 +1,5 @@
+{
+  "sprint_goal": "Que el Proveedor/Gestor pase de reactivo a proactivo: registre su cartera con fecha de vencimiento y, N días antes, él y su cliente reciban alerta automática, con un tablero móvil de estados.",
+  "capacity": 20,
+  "stories": ["US-04", "US-02", "US-03", "US-01"]
+}

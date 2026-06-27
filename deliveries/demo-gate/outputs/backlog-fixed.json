@@ -1,0 +1,48 @@
+{
+  "_comment": "VERSIÓN CORREGIDA del backlog demo-gate. Para demostrar el gate PASANDO: reemplaza backlog.json con este archivo y vuelve a correr /delivery:generate-stories deliveries/demo-gate",
+  "epics": [
+    {
+      "id": "E-01",
+      "title": "Acceso de usuario",
+      "value": "El usuario puede ingresar al sistema y ver su información de forma inmediata",
+      "priority": 1,
+      "origin": ["mvp-canvas.md"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-01",
+      "epic": "E-01",
+      "as_a": "usuario registrado",
+      "want": "iniciar sesión con mi correo y contraseña",
+      "so_that": "acceder a mi cuenta de forma segura sin compartir credenciales",
+      "acceptance_criteria": [
+        "Dado credenciales válidas, cuando inicio sesión, entonces accedo al dashboard en menos de 2 segundos.",
+        "Dado credenciales incorrectas, cuando intento iniciar sesión, entonces veo un mensaje de error claro y no accedo.",
+        "Dado 3 intentos fallidos consecutivos, cuando ocurren, entonces la cuenta se bloquea por 5 minutos y el usuario ve un aviso."
+      ],
+      "estimate": 3,
+      "dependencies": [],
+      "open_questions": [],
+      "priority": 1,
+      "origin": ["mvp-canvas.md"]
+    },
+    {
+      "id": "US-02",
+      "epic": "E-01",
+      "as_a": "usuario autenticado",
+      "want": "ver el dashboard con mis métricas principales",
+      "so_that": "tener visibilidad inmediata de mi información sin navegar a varias pantallas",
+      "acceptance_criteria": [
+        "Dado que inicio sesión, cuando accedo al dashboard, entonces veo mis últimas 5 métricas sin cargar otra página.",
+        "Dado que el dashboard carga, cuando se completa, entonces el tiempo de carga no supera 3 segundos en conexión 4G.",
+        "Dado que estoy en el dashboard, cuando lo abro desde móvil, entonces es legible sin zoom adicional (diseño responsive)."
+      ],
+      "estimate": 5,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 2,
+      "origin": ["mvp-canvas.md"]
+    }
+  ]
+}

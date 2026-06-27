@@ -1,0 +1,6 @@
+{
+  "sprint_goal": "El usuario puede iniciar sesión y ver sus métricas principales desde el primer día",
+  "capacity": 20,
+  "committed": 8,
+  "stories": ["US-01", "US-02"]
+}

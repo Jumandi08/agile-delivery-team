@@ -1,0 +1,1 @@
+# Stories - Demo Gate - Gate pasado correctamente
